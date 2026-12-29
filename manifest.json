@@ -1,0 +1,24 @@
+{
+  "name": "两周居家核心呼吸与有氧恢复训练",
+  "short_name": "恢复训练",
+  "description": "0元纯徒手14天打卡 + 90-90/鳄鱼式呼吸引导 + 175 BPM超慢跑节拍器",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
