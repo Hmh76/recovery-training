@@ -367,7 +367,12 @@
     .toast.show { opacity: 1; }
 
     /* Mobile extra menu drawer */
+    .header-top { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
     .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    @media (min-width: 640px) {
+      .header-top { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .header-actions { flex-shrink: 0; justify-content: flex-end; }
+    }
   </style>
   <meta name="robots" content="noindex,nofollow" />
   <meta name="theme-color" content="#1d4ed8" />
@@ -379,7 +384,7 @@
   <div class="app">
     <!-- 顶部概览栏 -->
     <header class="card stack">
-      <div class="row">
+      <div class="header-top">
         <div class="stack-sm" style="min-width:0;flex:1;">
           <div class="flex-gap">
             <span class="badge badge-pri">0元纯徒手 · 两周恢复</span>
@@ -1041,14 +1046,6 @@
           renderDayGrids();
           renderTodayDetail();
           updateKPIs();
-
-    const spEl = document.getElementById('sharePanel');
-    document.getElementById('btnToggleShare').addEventListener('click', () => spEl.classList.toggle('hidden'));
-    document.getElementById('btnCloseShare').addEventListener('click', () => spEl.classList.add('hidden'));
-    document.getElementById('btnCopySiteUrl').addEventListener('click', () => copyText('https://hmh76.github.io/recovery-training/', '已复制恢复训练看板网址'));
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
         });
         (d.week === 1 ? w1 : w2).appendChild(btn);
       });
@@ -1636,6 +1633,16 @@
     renderLibrary();
     renderPassList();
     updateKPIs();
+        const spEl = document.getElementById('sharePanel');
+    const toggleShareBtn = document.getElementById('btnToggleShare');
+    const closeShareBtn = document.getElementById('btnCloseShare');
+    const copySiteBtn = document.getElementById('btnCopySiteUrl');
+    if (toggleShareBtn && spEl) toggleShareBtn.addEventListener('click', () => spEl.classList.toggle('hidden'));
+    if (closeShareBtn && spEl) closeShareBtn.addEventListener('click', () => spEl.classList.add('hidden'));
+    if (copySiteBtn) copySiteBtn.addEventListener('click', () => copyText('https://hmh76.github.io/recovery-training/', '已复制恢复训练看板网址'));
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
   </script>
 </body>
 </html>
